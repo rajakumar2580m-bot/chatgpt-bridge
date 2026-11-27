@@ -2,8 +2,12 @@
 import os
 from mcp.server.fastmcp import FastMCP
 
+port = int(os.environ.get("PORT", "10000"))
+
 mcp = FastMCP(
     "ChatGPT Bridge",
+    host="0.0.0.0",
+    port=port,
     instructions=(
         "A prototype utility connector. It formats creative prompts and "
         "prepares storyboard outlines from text supplied by the user. It does "
@@ -89,5 +93,4 @@ def create_storyboard_outline(story_idea: str, scene_count: int = 4) -> dict:
     }
 
 if __name__ == "__main__":
-    port = int(os.environ.get("PORT", "10000"))
-    mcp.run(transport="streamable-http", host="0.0.0.0", port=port)
+    mcp.run(transport="streamable-http")
